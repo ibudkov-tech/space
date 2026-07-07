@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Private preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0c11;
+    --bg-soft: #111319;
+    --bg-card: #14161d;
+    --line: rgba(255,255,255,0.10);
+    --line-soft: rgba(255,255,255,0.06);
+    --text: #f2f3f6;
+    --text-dim: #8b8f9a;
+    --text-dimmer: #52565f;
+    --accent: #8b7bff;
+    --accent-2: #3ec9ff;
+    --accent-3: #6dffb0;
+    --accent-gradient: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    --serif: 'Space Grotesk', sans-serif;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .container{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .gradient-text{
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 26px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(to bottom, rgba(11,12,17,0.85), rgba(11,12,17,0));
+  }
+
+  header::before{
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent-gradient);
+  }
+
+  .logo{
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .logo span{ color: var(--accent); }
+
+  .nav-tag{
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+
+  .hero::before{
+    content: '';
+    position: absolute;
+    top: -10%; left: -10%;
+    width: 70%; height: 120%;
+    background: radial-gradient(ellipse at center, rgba(139,123,255,0.12) 0%, rgba(139,123,255,0) 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .kicker{
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .kicker::before{
+    content:'';
+    width: 28px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .hero h1{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em{
+    font-style: normal;
+  }
+
+  .hero h1 .gold-dot{
+    font-style: normal;
+  }
+
+  .hero p.lead{
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-badges{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge{
+    font-size: 12.5px;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    border-radius: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .hero-visual{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-visual::before{
+    content:'';
+    position: absolute;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(139,123,255,0.22), rgba(62,201,255,0.10) 45%, transparent 70%);
+    filter: blur(10px);
+  }
+
+  .hero-visual-inner{
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .mock-card{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 85.6 / 53.98;
+    border-radius: 16px;
+    background:
+      linear-gradient(115deg, rgba(255,255,255,0.05) 15%, rgba(255,255,255,0) 32%),
+      linear-gradient(160deg, #1c1d24 0%, #121319 42%, #08090c 100%);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 10px 50px rgba(139,123,255,0.20), inset 0 1px 0 rgba(255,255,255,0.07);
+    transform: perspective(1100px) rotateY(-8deg) rotateX(4deg);
+    padding: 9% 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .mock-card-glow{
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 25% 20%, rgba(255,255,255,0.08), transparent 55%);
+    pointer-events: none;
+  }
+
+  .mock-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .mock-chip{
+    width: 15%;
+    aspect-ratio: 4/3;
+    border-radius: 15%;
+    background: linear-gradient(160deg, #d9c290, #8f7845);
+    position: relative;
+  }
+
+  .mock-chip::before{
+    content:'';
+    position: absolute;
+    inset: 22%;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 10%;
+  }
+
+  .mock-contactless{
+    width: 22px;
+    height: 22px;
+    opacity: 0.55;
+  }
+
+  .mock-wordmark{
+    position: relative;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(38px, 9.5vw, 62px);
+    letter-spacing: -2px;
+    color: #f2f3f6;
+    line-height: 1;
+  }
+
+  .mock-wordmark span{
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .mock-bottom{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .mock-tagline{
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .mc-logo{
+    position: relative;
+    width: 54px;
+    height: 32px;
+  }
+
+  .mc-logo i{
+    position: absolute;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+
+  .mc-logo i:first-child{ left: 0; background: #EB001B; }
+  .mc-logo i:last-child{ right: 0; background: #F79E1B; opacity: 0.85; }
+
+  .hero-caption{
+    margin-top: 26px;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-dimmer);
+  }
+
+  @media (max-width: 980px){
+    .mock-card{ transform: none; }
+  }
+
+  /* ---------- Section shells ---------- */
+  section{ position: relative; }
+
+  .section-pad{ padding: 140px 0; }
+  .section-pad-sm{ padding: 90px 0; }
+
+  .bg-alt{ background: var(--bg-soft); }
+
+  .section-head{
+    max-width: 720px;
+    margin-bottom: 64px;
+  }
+
+  .section-head h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
+
+  .section-head p{
+    margin-top: 20px;
+    color: var(--text-dim);
+    font-size: 16.5px;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 620px;
+  }
+
+  /* ---------- Privileges ---------- */
+  .priv-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .priv-card{
+    background: var(--bg);
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .priv-num{
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .priv-card h3{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 23px;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+  }
+
+  .priv-card p{
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .priv-tag{
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+    width: 100%;
+  }
+
+  /* ---------- Audience ---------- */
+  .audience{
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 100px 0;
+  }
+
+  .audience .kicker{ justify-content: center; }
+  .audience .kicker::before{ display:none; }
+
+  .audience h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 1.35;
+    letter-spacing: -0.8px;
+  }
+
+  .audience h2 em{ font-style: normal; }
+
+  .audience p{
+    margin-top: 26px;
+    color: var(--text-dim);
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ---------- Concepts ---------- */
+  .concepts-intro{
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 100px;
+  }
+
+  .concept-block{
+    padding: 110px 0;
+    border-top: 1px solid var(--line-soft);
+    position: relative;
+  }
+
+  .concept-head{
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+
+  .concept-ghost{
+    font-family: var(--serif);
+    font-size: 110px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .concept-title-wrap .kicker{ margin-bottom: 18px; }
+
+  .concept-title-wrap h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 44px;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .concept-title-wrap p{
+    color: var(--text-dim);
+    font-size: 16.5px;
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 620px;
+  }
+
+  /* variant blocks */
+  .variant-block + .variant-block{
+    margin-top: 72px;
+    padding-top: 64px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .variant-label{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+
+  .variant-swatch{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+  }
+
+  .swatch-black{ background: #111113; }
+  .swatch-white{ background: #f3f1ec; }
+  .swatch-blue{ background: #2437a8; }
+  .swatch-spectrum{ background: conic-gradient(from 180deg, #6f5bff, #35c8ff, #6dff9e, #ffd166, #ff5f6d, #6f5bff); }
+
+  .shot-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .shot{
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .shot-frame{
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.03), transparent 70%);
+  }
+
+  .shot-frame img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: transform 0.35s ease;
+  }
+
+  .shot-frame img:hover{
+    transform: scale(1.03);
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    background: rgba(6,6,7,0.92);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: zoom-out;
+  }
+
+  .lightbox.active{
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .lightbox img{
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6);
+    transform: scale(0.94);
+    transition: transform 0.35s ease;
+  }
+
+  .lightbox.active img{
+    transform: scale(1);
+  }
+
+  .lightbox-close{
+    position: absolute;
+    top: 32px;
+    right: 40px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.03);
+    color: var(--text-dim);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .shot-cap{
+    padding: 14px 18px 18px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+  }
+
+  .variant-quote{
+    margin-top: 32px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 640px;
+  }
+
+  .variant-quote span{
+    display: block;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    margin-top: 10px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding: 80px 0 40px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .footer-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .footer-brand{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 32px;
+    max-width: 480px;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+  }
+
+  .footer-brand em{ font-style: normal; }
+
+  .footer-meta{
+    display: flex;
+    gap: 60px;
+  }
+
+  .footer-col span{
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    margin-bottom: 10px;
+  }
+
+  .footer-col p{
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .footer-bottom{
+    display: flex;
+    justify-content: space-between;
+    padding-top: 30px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 12.5px;
+    color: var(--text-dimmer);
+  }
+
+  /* ---------- Access gate ---------- */
+  body.locked #site{ display: none; }
+
+  .gate{
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(139,123,255,0.14) 0%, rgba(139,123,255,0) 55%),
+      var(--bg);
+    padding: 24px;
+  }
+
+  .gate-icon{
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+  }
+
+  .gate-icon svg{ width: 20px; height: 20px; }
+
+  .gate-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .gate-input{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 24px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    width: 280px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .gate-input::placeholder{ color: var(--text-dimmer); }
+  .gate-input:focus{ border-color: var(--accent); }
+
+  .gate-btn{
+    background: var(--accent-gradient);
+    color: #0b0c11;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 34px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .gate-btn:hover{ transform: translateY(-1px); opacity: 0.92; }
+
+  .gate-error{
+    font-size: 12.5px;
+    color: #ff6f6f;
+    height: 14px;
+    letter-spacing: 0.3px;
+  }
+
+  .gate.shake{ animation: gate-shake 0.4s ease; }
+
+  @keyframes gate-shake{
+    0%, 100%{ transform: translateX(0); }
+    20%{ transform: translateX(-8px); }
+    40%{ transform: translateX(8px); }
+    60%{ transform: translateX(-6px); }
+    80%{ transform: translateX(6px); }
+  }
+
+  /* ---------- Gradient text emphasis ---------- */
+  .hero h1 em, .hero h1 .gold-dot, .audience h2 em, .footer-brand em, .variant-quote{
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .container{ padding: 0 24px; }
+    header{ padding: 20px 24px; }
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-visual{ margin-top: 50px; order: -1; }
+    .hero h1{ font-size: 42px; }
+    .priv-grid{ grid-template-columns: 1fr; }
+    .concept-head{ grid-template-columns: 1fr; gap: 10px; }
+    .concept-ghost{ display: none; }
+    .shot-grid{ grid-template-columns: 1fr; }
+    .footer-top{ flex-direction: column; }
+    .footer-meta{ gap: 30px; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate">
+  <div class="gate-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+      <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+    </svg>
+  </div>
+  <form class="gate-form" id="gate-form" autocomplete="off">
+    <input class="gate-input" type="password" id="gate-input" placeholder="Пароль" autofocus>
+    <div class="gate-error" id="gate-error"></div>
+    <button class="gate-btn" type="submit">Войти</button>
+  </form>
+</div>
+
+<div id="site">
+
+<header>
+  <div class="logo">Ğ<span>alam</span></div>
+  <div class="nav-tag">Mastercard World Elite</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker">Флагманская дебетовая карта</div>
+      <h1>Ğalam.<br><em>Вселенная</em> <em>привилегий</em><span class="gold-dot">.</span></h1>
+      <p class="lead">Единая флагманская дебетовая карта уровня Mastercard World Elite. «Ğalam» с казахского — «вселенная»: пространство без границ для тех, кто привык к большему.</p>
+      <div class="hero-badges">
+        <div class="badge">30 дней компенсации роуминга</div>
+        <div class="badge">Персональный менеджер</div>
+        <div class="badge">Премиальные travel-привилегии</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-inner">
+        <div class="mock-card" aria-label="Ğalam — предпросмотр карты">
+          <div class="mock-card-glow"></div>
+          <div class="mock-top">
+            <div class="mock-chip"></div>
+            <svg class="mock-contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8 9a5 5 0 0 1 0 6" style="color:#fff"/>
+              <path d="M11.5 6.5a9 9 0 0 1 0 11" style="color:#fff"/>
+              <path d="M15 4a13 13 0 0 1 0 16" style="color:#fff"/>
+            </svg>
+          </div>
+          <div class="mock-wordmark">Ğ<span>alam</span></div>
+          <div class="mock-bottom">
+            <div class="mock-tagline">World Elite</div>
+            <div class="mc-logo"><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="hero-caption">Настоящий облик карты — в трёх концепциях ниже</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVILEGES -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Привилегии</div>
+      <h2>Три причины держать Ğalam в кошельке каждый день</h2>
+    </div>
+    <div class="priv-grid">
+      <div class="priv-card">
+        <span class="priv-num">01</span>
+        <h3>30 дней без забот о роуминге</h3>
+        <p>Компенсация расходов в роуминге в течение месяца — привилегия, которой нет ни у одной другой карты на рынке. Пока конкуренты говорят о милях, Ğalam решает реальную проблему путешественника.</p>
+        <div class="priv-tag">Эксклюзив рынка</div>
+      </div>
+      <div class="priv-card">
+        <span class="priv-num">02</span>
+        <h3>Личный менеджер, а не колл-центр</h3>
+        <p>Живой человек на связи, который берёт любой вопрос на себя — от блокировки карты до нестандартной ситуации за рубежом. Без ожидания, скриптов и переключений.</p>
+        <div class="priv-tag">Человеческий сервис</div>
+      </div>
+      <div class="priv-card">
+        <span class="priv-num">03</span>
+        <h3>Travel-привилегии премиум-уровня</h3>
+        <p>Fast track и бизнес-зал в аэропорту — по умолчанию. Плюс трансфер до аэропорта или парковка на территории — то, что удобно именно вам.</p>
+        <div class="priv-tag">Путешествия без границ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="bg-alt">
+  <div class="container audience">
+    <div class="kicker">Для кого</div>
+    <h2>Аудитория, которая выбирает не банк, а <em>статус</em></h2>
+    <p>Ğalam создаётся для аффлюентной аудитории — состоятельных клиентов, для которых карта давно перестала быть просто финансовым инструментом. Здесь важны привилегии, внимание и уровень сервиса, соответствующий образу жизни.</p>
+  </div>
+</section>
+
+<!-- CONCEPTS INTRO -->
+<section class="section-pad">
+  <div class="container">
+    <div class="concepts-intro">
+      <div class="kicker" style="justify-content:center;">Концепции дизайна</div>
+      <h2 style="font-family:var(--serif); font-weight:600; font-size:38px; line-height:1.3; letter-spacing:-1px;">Три образа одной вселенной</h2>
+      <p style="margin-top:20px; color:var(--text-dim); font-size:16.5px; line-height:1.75; font-weight:300;">Один продукт — три визуальных языка. Каждый по-своему раскрывает идею Ğalam, но все ведут к одному ощущению: редкость, свет и статус.</p>
+    </div>
+
+    <!-- CONCEPT 1 -->
+    <div class="concept-block" id="concept-1">
+      <div class="concept-head">
+        <div class="concept-ghost">01</div>
+        <div class="concept-title-wrap">
+          <div class="kicker">Концепция 01</div>
+          <h2>Северное сияние</h2>
+          <p>Полярное сияние — редкое явление, ради которого стоит остановиться и посмотреть вверх. Луч света расходится в спектр, будто карта сама излучает весь диапазон своих привилегий. Два подварианта — чёрный и белый.</p>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-label"><span class="variant-swatch swatch-black"></span>Подвариант — Чёрный</div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/1.1/1.png" alt="Северное сияние, чёрная версия — дизайн карты"></div>
+            <div class="shot-cap">Дизайн карты</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/1.1/2.png" alt="Северное сияние, чёрная версия — упаковка"></div>
+            <div class="shot-cap">Подача с упаковкой</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/1.1/3.png" alt="Северное сияние, чёрная версия — Apple Pay"></div>
+            <div class="shot-cap">Apple Pay</div>
+          </div>
+        </div>
+        <p class="variant-quote">«Banking beyond light.»<span>Слоган варианта — Ночь</span></p>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-label"><span class="variant-swatch swatch-white"></span>Подвариант — Белый</div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/1.2/1.png" alt="Северное сияние, белая версия — дизайн карты"></div>
+            <div class="shot-cap">Дизайн карты</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/1.2/2.png" alt="Северное сияние, белая версия — упаковка"></div>
+            <div class="shot-cap">Подача с упаковкой</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/1.2/3.png" alt="Северное сияние, белая версия — Apple Pay"></div>
+            <div class="shot-cap">Apple Pay</div>
+          </div>
+        </div>
+        <p class="variant-quote">«A brighter way to bank.»<span>Слоган варианта — День</span></p>
+      </div>
+    </div>
+
+    <!-- CONCEPT 2 -->
+    <div class="concept-block" id="concept-2">
+      <div class="concept-head">
+        <div class="concept-ghost">02</div>
+        <div class="concept-title-wrap">
+          <div class="kicker">Концепция 02</div>
+          <h2>Спектр</h2>
+          <p>Свободный градиент фирменных цветов бренда — без чёрного или белого каркаса, во всей полноте. Метафора мира, который целиком помещается в одну карту.</p>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-label"><span class="variant-swatch swatch-spectrum"></span>Единственный вариант</div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/2/1.png" alt="Спектр — дизайн карты"></div>
+            <div class="shot-cap">Дизайн карты</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/2/2.png" alt="Спектр — упаковка"></div>
+            <div class="shot-cap">Подача с упаковкой</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/2/3.png" alt="Спектр — Apple Pay"></div>
+            <div class="shot-cap">Apple Pay</div>
+          </div>
+        </div>
+        <p class="variant-quote">«Твоя карта. Твой мир. Твои правила.»<span>Слоган концепции</span></p>
+      </div>
+    </div>
+
+    <!-- CONCEPT 3 -->
+    <div class="concept-block" id="concept-3">
+      <div class="concept-head">
+        <div class="concept-ghost">03</div>
+        <div class="concept-title-wrap">
+          <div class="kicker">Концепция 03</div>
+          <h2>«Шашу» — знак изобилия</h2>
+          <p>Шашу — казахский обычай осыпать сладостями в важные моменты жизни, пожелание благополучия и достатка. В этой концепции традиционный символ становится центральным визуальным образом карты. Два подварианта — синий и белый.</p>
+        </div>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-label"><span class="variant-swatch swatch-blue"></span>Подвариант — Синий</div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/3.1/1.png" alt="Шашу, синяя версия — дизайн карты"></div>
+            <div class="shot-cap">Дизайн карты</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/3.1/2.png" alt="Шашу, синяя версия — упаковка"></div>
+            <div class="shot-cap">Подача с упаковкой</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/3.1/3.png" alt="Шашу, синяя версия — Apple Pay"></div>
+            <div class="shot-cap">Apple Pay</div>
+          </div>
+        </div>
+        <p class="variant-quote">«Qutty bolsyn — пусть будет благополучие.»<span>Premium banking · слоган варианта</span></p>
+      </div>
+
+      <div class="variant-block">
+        <div class="variant-label"><span class="variant-swatch swatch-white"></span>Подвариант — Белый</div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/3.2/1.png" alt="Шашу, белая версия — дизайн карты"></div>
+            <div class="shot-cap">Дизайн карты</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/3.2/2.png" alt="Шашу, белая версия — упаковка"></div>
+            <div class="shot-cap">Подача с упаковкой</div>
+          </div>
+          <div class="shot">
+            <div class="shot-frame"><img src="Galam_design/3.2/3.png" alt="Шашу, белая версия — Apple Pay"></div>
+            <div class="shot-cap">Apple Pay</div>
+          </div>
+        </div>
+        <p class="variant-quote">«Шашу — это изобилие. Ğalam — это выбор. Ваш путь к большему.»<span>Всё лучшее — вам · слоган варианта</span></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">Ğalam — <em>вселенная привилегий</em> для тех, кто привык к большему.</div>
+      <div class="footer-meta">
+        <div class="footer-col">
+          <span>Платёжная система</span>
+          <p>Mastercard World Elite</p>
+        </div>
+        <div class="footer-col">
+          <span>Тип продукта</span>
+          <p>Флагманская дебетовая карта</p>
+        </div>
+        <div class="footer-col">
+          <span>Аудитория</span>
+          <p>Affluent</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ğalam</span>
+      <span>Внутренний материал — концепции дизайна карты</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close">&times;</div>
+  <img src="" alt="">
+</div>
+
+</div>
+
+<script>
+  (function(){
+    var PASSWORD_HASH = 'de5d02e4d2d890fcf81860df893ad34f2f55246f49d808f8c605ad4b6ecf7d71';
+    var STORAGE_KEY = 'galam_access_granted';
+    var gate = document.getElementById('gate');
+    var form = document.getElementById('gate-form');
+    var input = document.getElementById('gate-input');
+    var error = document.getElementById('gate-error');
+
+    function unlock(){
+      document.body.classList.remove('locked');
+      gate.style.display = 'none';
+    }
+
+    async function sha256(text){
+      var data = new TextEncoder().encode(text);
+      var buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+    }
+
+    if(localStorage.getItem(STORAGE_KEY) === '1'){
+      unlock();
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      sha256(input.value).then(function(hash){
+        if(hash === PASSWORD_HASH){
+          localStorage.setItem(STORAGE_KEY, '1');
+          unlock();
+        } else {
+          error.textContent = 'Неверный пароль';
+          gate.classList.remove('shake');
+          void gate.offsetWidth;
+          gate.classList.add('shake');
+          input.value = '';
+          input.focus();
+        }
+      });
+    });
+  })();
+
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = lightbox.querySelector('img');
+
+  function openLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(){
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.shot-frame img').forEach(function(img){
+    img.addEventListener('click', function(){
+      openLightbox(img.src, img.alt);
+    });
+  });
+
+  lightbox.addEventListener('click', function(){
+    closeLightbox();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+</html>
